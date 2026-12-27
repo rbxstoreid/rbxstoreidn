@@ -7,7 +7,7 @@
 // CONFIG
 // ============================================================
 
-const nomorWA = "6282169942899";
+const nomorWA = "6281371867926";
 
 
 // ============================================================
@@ -52,15 +52,13 @@ function getElement(id) {
 
 const promoCodes = [
     "RBXSTOREIDN",
-    "OCTOBERBXSTOREIDN",
-    "HAPPYHALLOWEEN",
-    "OCTOBERFEST",
-    "FALLSALE",
-    "SPOOKYDISCOUNT",
-];
+    "MERRYCHRISTMAS",
+    "HAPPYNEWYEAR",
+    "RBXSTOREIDN2027",
+]
 
 const promoExpiry =
-    new Date("2026-10-31T23:59:59+07:00");
+    new Date("2026-12-31T23:59:59+07:00");
 
 let activePromoCode = "";
 let activePromoDiscount = 0;
@@ -638,142 +636,6 @@ Mohon diproses pesanannya. Terima kasih.`;
         }
     );
 }
-
-
-// ============================================================
-// ROBUX
-// ============================================================
-
-const robux =
-    getElement("robux");
-
-const hargaRobux =
-    getElement("hargaRobux");
-
-const customRobuxBox =
-    getElement("customRobuxBox");
-
-const customRobux =
-    getElement("customRobux");
-
-const waRobux =
-    getElement("waRobux");
-
-if (
-    robux &&
-    hargaRobux &&
-    customRobuxBox &&
-    customRobux &&
-    waRobux
-) {
-
-    robux.addEventListener(
-        "change",
-        function () {
-
-            if (
-                robux.value ===
-                "custom"
-            ) {
-
-                customRobuxBox.style.display =
-                    "block";
-
-                hargaRobux.textContent =
-                    "Harga: Menunggu Konfirmasi";
-
-            } else {
-
-                customRobuxBox.style.display =
-                    "none";
-
-                hargaRobux.textContent =
-                    formatHarga(
-                        robux.value
-                    );
-            }
-        }
-    );
-
-    waRobux.addEventListener(
-        "click",
-        function () {
-
-            let pesanan;
-            let harga;
-
-            if (
-                robux.value ===
-                "custom"
-            ) {
-
-                if (
-                    !customRobux.value ||
-                    Number(
-                        customRobux.value
-                    ) <= 0
-                ) {
-
-                    alert(
-                        "Masukkan jumlah Robux terlebih dahulu."
-                    );
-
-                    return;
-                }
-
-                pesanan =
-                    customRobux.value +
-                    " Robux";
-
-                harga =
-                    "Menunggu Konfirmasi";
-
-            } else {
-
-                pesanan =
-                    robux.options[
-                        robux.selectedIndex
-                    ].text
-                    .split(" - Rp")[0]
-                    .trim();
-
-                harga =
-                    formatHarga(
-                        robux.value
-                    );
-            }
-
-            const pesan =
-`Halo RBXSTORE.ID.
-
-Saya ingin memesan:
-
-Produk: Robux - Roblox
-Pesanan: ${pesanan}
-Harga: ${harga}
-Jumlah Item: 1
-
-Mohon diproses pesanannya. Terima kasih.`;
-
-            bukaWhatsApp(
-                pesan
-            );
-        }
-    );
-}
-
-
-// ============================================================
-// GROW A GARDEN 2
-// ============================================================
-
-setupNormalProduct(
-    "garden",
-    "hargaGarden",
-    "waGarden",
-    "Grow A Garden 2 - Roblox"
-);
-
 
 // ============================================================
 // STEAL AN EGG
@@ -3181,8 +3043,6 @@ document.querySelectorAll(
 
     const waButtons = [
 
-        "waRobux",
-        "waGarden",
         "waSAE",
         "waTTD",
         "waML",
