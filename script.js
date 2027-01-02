@@ -52,13 +52,13 @@ function getElement(id) {
 
 const promoCodes = [
     "RBXSTOREIDN",
-    "MERRYCHRISTMAS",
+    "JANUARY2027",
     "HAPPYNEWYEAR",
     "RBXSTOREIDN2027",
 ]
 
 const promoExpiry =
-    new Date("2026-12-31T23:59:59+07:00");
+    new Date("2027-01-31T23:59:59+07:00");
 
 let activePromoCode = "";
 let activePromoDiscount = 0;
